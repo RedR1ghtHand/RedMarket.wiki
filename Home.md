@@ -56,7 +56,7 @@ Notes:
 - If you switch to MySQL, also switch the Django `DATABASES` block to the MySQL config and ensure the `mysql` service is up in Docker.
 - For Celery/Redis in containers, use `redis://redis:6379/0` for broker/result and `redis` as Channels host.
 
-Containers Overview
+#### Docker Containers Overview
 ```mermaid
 flowchart LR
   subgraph Core_Services
