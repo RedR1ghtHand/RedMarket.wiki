@@ -1,4 +1,4 @@
-# Database Scheme
+# Database Schema
 This is my SQL relational representation of Minecraft items and blocks.  
 Such a structure gives me a lot of flexibility, which was my main goal — not just to create an `Item` model with 10–20 nullable fields, but to design it more like a **constructor for orders** (see later).  
 
@@ -83,4 +83,4 @@ erDiagram
 - **ItemType ↔ Enchantment**: Many-to-Many (an item type can have many enchantments, and an enchantment can apply to many item types).
 
 ---
-# Entries: Prebuild and Custom
+# How to add "Items"
