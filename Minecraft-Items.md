@@ -16,7 +16,7 @@ That’s **4 × 5 = 20 items** already.
 And if we multiply each armor piece by every related enchantment, that quickly becomes **100+ different variations**.  
 
 Now imagine if the administrator wants to add a new material, a new enchantment, or even a completely new type.  
-(I’ve heard that in the new snapshot there will be a spear — so just add a `spear` type and all its variations, simple!).  
+(I’ve heard that in the new snapshot there will be a spear — so just add a `spear` type and all its related materials and/or enchantments, simple!).  
 
 This structure makes adding or changing enchantments, materials, and relations straightforward. 
 
