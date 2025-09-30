@@ -83,4 +83,4 @@ erDiagram
 - **ItemType ↔ Enchantment**: Many-to-Many (an item type can have many enchantments, and an enchantment can apply to many item types).
 
 ---
-# How to add/manage items/materials/etc.
+# Entries: Prebuild and Custom
