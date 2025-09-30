@@ -10,8 +10,14 @@
   <a href="https://github.com/RedR1ghtHand/RedMarket//issues/new?labels=enhancement&template=feature-request.md">Request Feature</a>
 </p>
 
+#### Start with Docker
+Build and run the stack:
+```bash
+docker-compose up -d --build
+```
+
 #### Environment setup (.env)
-Create an env file from the example and fill in required values:
+Create an env file from the example and fill/change required values:
 ```bash
 cp .env.example .env
 ```
@@ -38,12 +44,6 @@ DB_PORT=3306
 # Redis (for Celery + Channels)
 REDIS_HOST=redis
 REDIS_PORT=6379
-```
-
-#### Start with Docker
-Build and run the stack:
-```bash
-docker-compose up -d --build
 ```
 
 Open the app:
