@@ -82,3 +82,5 @@ erDiagram
 - **ItemType ↔ Material**: Many-to-Many (an item type can use many materials, and a material can apply to many item types).
 - **ItemType ↔ Enchantment**: Many-to-Many (an item type can have many enchantments, and an enchantment can apply to many item types).
 
+---
+# How to add/manage items/materials/etc.
