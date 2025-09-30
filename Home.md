@@ -59,7 +59,7 @@ Notes:
 
 ***
 
-#### Docker Containers Overview
+### Docker Containers Overview
 ```mermaid
 flowchart LR
   subgraph Core_Services
@@ -86,14 +86,14 @@ flowchart LR
   CELERY --> REDIS
 ```
 
-#### Architecture Snapshot
+### Architecture Snapshot
 - Apps: `app_item`, `app_order`, `app_account`, `app_social`.
 - Realtime: Channels + channels_redis; `asgi.py` routes HTTP/WebSocket; consumers handle chat and notifications.
 - Background Work: Celery worker and beat (django‑celery‑beat) for periodic tasks (e.g., user status updates, notification fan‑out).
 - Storage: SQLite locally by default; MySQL via Docker in production‑like setups.
 - Static: Whitenoise in Django; Bootstrap/Alpine/HTMX via CDN.
 
-#### Data Model Highlights
+### Data Model Highlights
 - Items: Category, ItemType, Material, Enchantment with flexible associations.
 - Orders: Order + OrderEnchantment; joins item types/materials with pricing and quantities.
 - Social: Thread/Message for chat; Reputation for badges; Notification for real‑time toasts.
