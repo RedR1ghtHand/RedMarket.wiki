@@ -1,4 +1,24 @@
 # Database Scheme
+This is my SQL relational representation of Minecraft items and blocks.  
+Such a structure gives me a lot of flexibility, which was my main goal — not just to create an `Item` model with 10–20 nullable fields, but to design it more like a **constructor for orders** (see later).  
+
+Long story short:  
+I don’t want to create 10 entries for every type of armor piece and its material variations.  
+For example, there are:  
+- helmet  
+- chestplate  
+- boots  
+- leggings  
+
+Each of them can have 5 different materials (gold, iron, chainmail, diamond, netherite).  
+
+That’s **4 × 5 = 20 items** already.  
+And if we multiply each armor piece by every related enchantment, that quickly becomes **100+ different variations**.  
+
+Now imagine if the administrator wants to add a new material, a new enchantment, or even a completely new type.  
+(I’ve heard that in the new snapshot there will be a spear — so just add a `spear` type and all its variations, simple!).  
+
+This structure makes adding or changing enchantments, materials, and relations straightforward. 
 
 ```mermaid
 erDiagram
