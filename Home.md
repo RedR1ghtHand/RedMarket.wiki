@@ -10,13 +10,13 @@
   <a href="https://github.com/RedR1ghtHand/RedMarket//issues/new?labels=enhancement&template=feature-request.md">Request Feature</a>
 </p>
 
-#### Start with Docker
+### Start with Docker
 Build and run the stack:
 ```bash
 docker-compose up -d --build
 ```
 
-#### Environment setup (.env)
+### Environment setup (.env)
 Create an env file from the example and fill/change required values:
 ```bash
 cp .env.example .env
