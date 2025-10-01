@@ -1,3 +1,4 @@
+<a name="page-top"></a>
 ![redmarketlogo](https://github.com/user-attachments/assets/6c9ebe1d-bd31-4d25-88d0-b3fe52efbe62)
 
 <h1 align="center">Welcome to the RedMarket wiki! </h1>
@@ -9,6 +10,8 @@
   &middot;
   <a href="https://github.com/RedR1ghtHand/RedMarket//issues/new?labels=enhancement&template=feature-request.md">Request Feature</a>
 </p>
+
+&nbsp;<br/>&nbsp;<br/>&nbsp;<br/>&nbsp;
 
 ### Start with Docker
 Build and run the stack:
@@ -46,16 +49,15 @@ REDIS_HOST=redis
 REDIS_PORT=6379
 ```
 
+> [!NOTE]
+> Ensure `localhost` is present in `ALLOWED_HOSTS`.  
+> If you switch to MySQL, also switch the Django `DATABASES` block to the MySQL config and ensure the `mysql` service is up in Docker.  
+> For Celery/Redis in containers, use `redis://redis:6379/0` for broker/result and `redis` as Channels host.  
+
 Open the app:
 ```text
 http://localhost:8000/
 ```
-
-Notes:
-- Ensure `localhost` is present in `ALLOWED_HOSTS`.
-- If you switch to MySQL, also switch the Django `DATABASES` block to the MySQL config and ensure the `mysql` service is up in Docker.
-- For Celery/Redis in containers, use `redis://redis:6379/0` for broker/result and `redis` as Channels host.
-
 
 ***
 
@@ -89,7 +91,7 @@ flowchart LR
 ### Architecture Snapshot
 - Apps: `app_item`, `app_order`, `app_account`, `app_social`.
 - Realtime: Channels + channels_redis; `asgi.py` routes HTTP/WebSocket; consumers handle chat and notifications.
-- Background Work: Celery worker and beat (django‑celery‑beat) for periodic tasks (e.g., user status updates, notification fan‑out).
+- Background Work: Celery worker and beat (django‑celery‑beat) for periodic tasks (e.g., user status updates, notifications).
 - Storage: SQLite locally by default; MySQL via Docker in production‑like setups.
 - Static: Whitenoise in Django; Bootstrap/Alpine/HTMX via CDN.
 
@@ -98,3 +100,6 @@ flowchart LR
 - Orders: Order + OrderEnchantment; joins item types/materials with pricing and quantities.
 - Social: Thread/Message for chat; Reputation for badges; Notification for real‑time toasts.
 
+***
+|⬆️ <a href="#page-top">Back to top</a>              |:arrow_right: Next Page: [Minecraft Items](https://github.com/RedR1ghtHand/RedMarket/wiki/Minecraft-Items)
+|---------------------------|---------------------------|
