@@ -83,4 +83,34 @@ erDiagram
 - **ItemType ↔ Enchantment**: Many-to-Many (an item type can have many enchantments, and an enchantment can apply to many item types).
 
 ---
+
+&nbsp;<br/>&nbsp;<br/>&nbsp;<br/>&nbsp;
+
 # How to add "Items"
+### 1. Config files  
+
+I created four different configuration files — one for each model representing a Minecraft item.  
+Each file contains a JSON-serialized structure of items, which will be inserted into the database to **populate** initial data.  
+
+The insert scripts depend on each other and must run in a strict order:  
+1. categories (no dependencies)  
+2. item types (depend on categories)  
+3. materials (depend on types)  
+4. enchantments (depend on types)  
+
+> [!IMPORTANT]
+> The **web container** runs these scripts automatically with every reload/run in the correct order.  
+> To add new items, simply add entries to the config files and restart the container.  
+
+If you’re running locally:  
+1. Stop the server  
+2. Make sure you’ve applied migrations:  
+   ```bash
+   python manage.py migrate
+
+3. Run the scripts:
+   ```bash
+   python manage.py runscript insert_categories_fromconfig
+   python manage.py runscript insert_itemtypes_fromconfig
+   python manage.py runscript insert_materials_fromconfig
+   python manage.py runscript insert_enchantments_fromconfig
