@@ -106,13 +106,13 @@ Each file contains a JSON-serialized structure of items, which will be inserted 
 > config files: `RedMarket\config\*`; 
 > bash script: `RedMarket\docker\python\setup.sh`
 
+<a name="add-items"></a>
 ### Steps
-* If you’re running locally:  
-  1. Stop the server  
-  2. Make sure you’ve applied migrations:  
+ 1. Stop the server  
+ 2. Make sure you’ve applied migrations:  
      ```bash
      python manage.py migrate
-  3. Make changes in config files. Example:  
+ 3. Make changes in config files. Example:  
      In **Minecraft 1.21.9**, Mojang added several new copper-based items:
      - `full set of armor`
      - `full set of tools`
@@ -194,15 +194,17 @@ Each file contains a JSON-serialized structure of items, which will be inserted 
      ]
      ```
 
-  4. Run the scripts:
+ 4. Run the scripts:
      ```bash
      python manage.py runscript insert_categories_fromconfig
      python manage.py runscript insert_itemtypes_fromconfig
      python manage.py runscript insert_materials_fromconfig
      python manage.py runscript insert_enchantments_fromconfig
      ```
-* Docker:
-  1. Stop the container(web)
+ 5. Run the server.
+
+> [!NOTE]
+> **Docker**: You can make changes in config and restart container after you've done, without stopping it
 
 ***
 
