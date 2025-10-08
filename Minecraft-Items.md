@@ -101,6 +101,8 @@ The insert scripts depend on each other and must run in a strict order:
 > [!IMPORTANT]
 > The **web container** runs these scripts automatically with every reload/run in the correct order.  
 > To add new items, simply add entries to the config files and restart the container.  
+> Config files: `RedMarket\config`
+> Script: `RedMarket\docker\python\setup.sh`
 
 If you’re running locally:  
 1. Stop the server  
