@@ -113,12 +113,12 @@ Each file contains a JSON-serialized structure of items, which will be inserted 
      ```bash
      python manage.py migrate
   3. Make changes in config files. Example:  
-     In 1.21.9 Mojang added a new items made from copper:
-     * `full set of armor`
-     * `full set of tools`
-     * `horse armor, chest, nugget, etc.`
+     In **Minecraft 1.21.9**, Mojang added several new copper-based items:
+     - `full set of armor`
+     - `full set of tools`
+     - `horse armor`, `chest`, `nugget`, etc.
 
-     Lets add `copper` to `RedMarket\config\item_materials.json`
+     Let’s add **copper** to `RedMarket/config/item_materials.json`:
      ```Json
      {
        "name": "copper",
@@ -154,13 +154,53 @@ Each file contains a JSON-serialized structure of items, which will be inserted 
        ]
      },
      ```
+
      And finally we can add a set of *bronze armor*!
+     ```Json
+     {
+       "name": "bronze",
+       "description": "Copper:Tin - 3:1",
+       "applicable_to": [
+         "helmet",
+         "chestplate",
+         "leggings",
+         "boots",
+         "horse armor"
+       ]
+     },
+     ```
+
+     Adding new **item types**.  
+     Let's add a Spear(Mounts of Mayhem unpcoming update)
+     > We already have a suitable category for this item `"name": "weapons"`, but we can add a new one simply here `RedMarket\config\item_categories.json`
+     ```Python
+     "weapons": [
+       {"name": "sword", "description": "A melee weapon used for attacking."},
+       ...
+       {"name": "mace", "description": "Thor?."},
+       {"name": "spear", "description": "AI generated descrition to show how cool this weapon is"} #<- here is goes
+     ],
+     ```
+
+     Linking materials and enchantments  
+     In files `item_materials.json`, `item_enchantments.json`:
+     ```Python
+     "applicable_to": [ # <- add related item types here
+       "sword", 
+       ...
+       ...
+       "horse armor",
+       "spear" #<- here is goes
+     ]
+     ```
+
   4. Run the scripts:
      ```bash
      python manage.py runscript insert_categories_fromconfig
      python manage.py runscript insert_itemtypes_fromconfig
      python manage.py runscript insert_materials_fromconfig
      python manage.py runscript insert_enchantments_fromconfig
+     ```
 * Docker:
   1. Stop the container(web)
 
