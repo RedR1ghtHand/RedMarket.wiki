@@ -1,6 +1,6 @@
 # Database Schema
 This is my SQL relational representation of Minecraft items and blocks.  
-Such a structure gives me a lot of flexibility, which was my main goal — not just to create an `Item` model with 10–20 nullable fields, but to design it more like a **constructor for orders** (see later).  
+Such a structure gives me a lot of flexibility, which was my main goal - not just to create an `Item` model with 10–20 nullable fields, but to design it more like a **constructor for orders** (see later).  
 
 Long story short:  
 I don’t want to create 10 entries for every type of armor piece and its material variations.  
@@ -16,7 +16,7 @@ That’s **4 × 5 = 20 items** already.
 And if we multiply each armor piece by every related enchantment, that quickly becomes **100+ different variations**.  
 
 Now imagine if the administrator wants to add a new material, a new enchantment, or even a completely new type.  
-(I’ve heard that in the new snapshot there will be a spear — so just add a `spear` type and all its related materials and/or enchantments, simple!).  
+(I’ve heard that in the new snapshot there will be a spear - so just add a `spear` type and all its related materials and/or enchantments, simple!).  
 
 This structure makes adding or changing enchantments, materials, and relations straightforward. 
 
@@ -87,32 +87,107 @@ erDiagram
 &nbsp;<br/>&nbsp;<br/>&nbsp;<br/>&nbsp;
 
 # How to add "Items"
-### 1. Config files  
 
-I created four different configuration files — one for each model representing a Minecraft item.  
+## 1. Config files  
+
+I created four different configuration files - one for each model representing a Minecraft item.  
 Each file contains a JSON-serialized structure of items, which will be inserted into the database to **populate** initial data.  
 
-The insert scripts depend on each other and must run in a strict order:  
-1. categories (no dependencies)  
-2. item types (depend on categories)  
-3. materials (depend on types)  
-4. enchantments (depend on types)  
-
 > [!IMPORTANT]
+> The insert scripts depend on each other and must run in a strict order:  
+> 1. categories (no dependencies)  
+> 2. item types (depend on categories)  
+> 3. materials (depend on types)  
+> 4. enchantments (depend on types)  
+
+> [!NOTE]
 > The **web container** runs these scripts automatically with every reload/run in the correct order.  
 > To add new items, simply add entries to the config files and restart the container.  
-> config files: `RedMarket\config`; 
-> script: `RedMarket\docker\python\setup.sh`
+> config files: `RedMarket\config\*`; 
+> bash script: `RedMarket\docker\python\setup.sh`
 
-If you’re running locally:  
-1. Stop the server  
-2. Make sure you’ve applied migrations:  
-   ```bash
-   python manage.py migrate
+### Steps
+* If you’re running locally:  
+  1. Stop the server  
+  2. Make sure you’ve applied migrations:  
+     ```bash
+     python manage.py migrate
+  3. Make changes in config files. Example:  
+     In 1.21.9 Mojang added a new items made from copper:
+     * `full set of armor`
+     * `full set of tools`
+     * `horse armor, chest, nugget, etc.`
 
-3. Run the scripts:
-   ```bash
-   python manage.py runscript insert_categories_fromconfig
-   python manage.py runscript insert_itemtypes_fromconfig
-   python manage.py runscript insert_materials_fromconfig
-   python manage.py runscript insert_enchantments_fromconfig
+     Lets add `copper` to `RedMarket\config\item_materials.json`
+     ```Json
+     {
+       "name": "copper",
+       "description": "It seems to be a useful metal, smells terrible tho.",
+       "applicable_to": [
+         "sword",
+         "axe",
+         "pickaxe",
+         "shovel",
+         "hoe",
+         "helmet",
+         "chestplate",
+         "leggings",
+         "boots",
+         "horse armor"
+       ]
+     },
+     ```
+
+     What else can we do? - A lot!
+     > Let’s imagine we have a mod or plugin(like **ItemsAdder**) that allows us to add new custom items and blocks.  
+     > For example, we could create a new material - **Tin** - and create an entire set of *Tin tools*! 
+     ```Json
+     {
+       "name": "tin",
+       "description": "Gray. Soft. Custom added.",
+       "applicable_to": [
+         "sword",
+         "axe",
+         "pickaxe",
+         "shovel",
+         "hoe",
+       ]
+     },
+     ```
+     And finally we can add a set of *bronze armor*!
+  4. Run the scripts:
+     ```bash
+     python manage.py runscript insert_categories_fromconfig
+     python manage.py runscript insert_itemtypes_fromconfig
+     python manage.py runscript insert_materials_fromconfig
+     python manage.py runscript insert_enchantments_fromconfig
+* Docker:
+  1. Stop the container(web)
+
+***
+
+## 2. Django Admin
+
+You can manage items via the **Django Admin panel**.  
+It provides full model control, a clean interface, and reliability.  
+
+> [!IMPORTANT]
+> I also recommend using the admin panel for **editing** existing **categories, item types, materials, or enchantments** - since the insert scripts were      designed only for adding new entries(they don’t include any versioning or change-detection logic).
+
+### Steps
+1. **Create a superuser (admin)**  
+   - **Docker (web container)**:  
+     ```bash
+     poetry run python manage.py createsuperuser
+     ```  
+     Then follow the prompts and enter the required data.  
+   - **Running locally (directly)**:  
+     Activate your virtual environment and run:  
+     ```bash
+     python manage.py createsuperuser
+     ```
+
+2. **Access the admin panel**  
+   Open [http://localhost:8000/admin](http://localhost:8000/admin) and login using your superuser credentials.
+
+
