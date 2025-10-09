@@ -201,10 +201,7 @@ Each file contains a JSON-serialized structure of items, which will be inserted 
      python manage.py runscript insert_materials_fromconfig
      python manage.py runscript insert_enchantments_fromconfig
      ```
- 5. Run the server.
-
-> [!NOTE]
-> **Docker**: You can make changes in config and restart container after you've done, without stopping it
+ 5. Run/restart the server.
 
 ***
 
@@ -232,4 +229,21 @@ It provides full model control, a clean interface, and reliability.
 2. **Access the admin panel**  
    Open [http://localhost:8000/admin](http://localhost:8000/admin) and login using your superuser credentials.
 
+3. Let's add a few new materials and a Spear:
+> We can add or change any item related model
+<img width="615" height="231" alt="image" src="https://github.com/user-attachments/assets/48a29055-5961-4baa-a9da-736eb806e5b4" />
 
+***
+
+> `slug` fills automatically; `icon` is optional and can be added later.
+<img width="919" height="265" alt="image" src="https://github.com/user-attachments/assets/5986c780-15ba-4f7a-b324-02ffe598436a" />
+
+***
+
+> `applicable_to` shows all type entries  
+> You can also add a new item type directly from this view by clicking the green `+` button.
+<img width="1471" height="461" alt="image" src="https://github.com/user-attachments/assets/45803766-9394-47fd-8d6d-9c1f5834c07a" />
+
+***
+
+No breakdown here - the interface is pretty simple and intuitive. 
