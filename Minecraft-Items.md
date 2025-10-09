@@ -242,7 +242,8 @@ It provides full model control, a clean interface, and reliability.
 
 > `applicable_to` shows all type entries  
 > You can also add a new item type directly from this view by clicking the green `+` button.
-<img width="1471" height="461" alt="image" src="https://github.com/user-attachments/assets/45803766-9394-47fd-8d6d-9c1f5834c07a" />
+<img width="1294" height="508" alt="image" src="https://github.com/user-attachments/assets/d35d39b4-3933-4106-89f2-43bf6485c4d8" />
+
 
 ***
 
