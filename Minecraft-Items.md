@@ -1,3 +1,4 @@
+<a name="page-top"></a>
 # Database Schema
 This is my SQL relational representation of Minecraft items and blocks.  
 Such a structure gives me a lot of flexibility, which was my main goal - not just to create an `Item` model with 10–20 nullable fields, but to design it more like a **constructor for orders** (see later).  
@@ -245,6 +246,9 @@ It provides full model control, a clean interface, and reliability.
 <img width="1294" height="508" alt="image" src="https://github.com/user-attachments/assets/d35d39b4-3933-4106-89f2-43bf6485c4d8" />
 
 
+No breakdown here - the interface is pretty simple and intuitive. 
+
 ***
 
-No breakdown here - the interface is pretty simple and intuitive. 
+|:arrow_left: Previous Page: [Welcome](https://github.com/RedR1ghtHand/RedMarket/wiki) |⬆️ <a href="#page-top">Back to top</a> |:arrow_right: Next Page: [Orders](https://github.com/RedR1ghtHand/RedMarket/wiki)          
+|-----------------------------|-----------------------------|-----------------------------|
