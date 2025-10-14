@@ -212,9 +212,10 @@ You can manage items via the **Django Admin panel**.
 It provides full model control, a clean interface, and reliability.  
 
 > [!IMPORTANT]
-> I also recommend using the admin panel for **editing** existing **categories, item types, materials, or enchantments** - since the insert scripts were      designed only for adding new entries(they don’t include any versioning or change-detection logic).
+> I also recommend using the admin panel for **editing** existing **categories, item types, materials, or enchantments** - since the insert scripts were      designed only for adding new entries(they don’t include any versioning or change-detection logic). <a href="#edit-items">Editing Items</a>
 
 ### Steps
+<a name="create-superuser"></a>
 1. **Create a superuser (admin)**  
    - **Docker (web container)**:  
      ```bash
@@ -247,6 +248,18 @@ It provides full model control, a clean interface, and reliability.
 
 
 No breakdown here - the interface is pretty simple and intuitive. 
+
+***
+
+&nbsp;<br/>&nbsp;<br/>&nbsp;<br/>&nbsp;
+
+<a name="edit-items"></a>
+# Editing "Items"
+
+## 1. Django Admin
+
+As mentioned before - I recomend to edit existing entries of types, materials, enchants and categories via Django admin panel. The functionality stays the same as the adding new items - we can change title, change/add icon, change enchantment data like max_level(yea, you can add fortune V for those cool pickaxes), and change any existing applicable_to. Steps: <a href="#create-superuser">createsuperuser</a>
+
 
 ***
 
