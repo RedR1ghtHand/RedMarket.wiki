@@ -258,7 +258,9 @@ No breakdown here - the interface is pretty simple and intuitive.
 
 ## 1. Django Admin
 
-As mentioned before - I recomend to edit existing entries of types, materials, enchants and categories via Django admin panel. The functionality stays the same as the adding new items - we can change title, change/add icon, change enchantment data like max_level(yea, you can add fortune V for those cool pickaxes), and change any existing applicable_to. Steps: <a href="#create-superuser">createsuperuser</a>
+As mentioned earlier, I recommend editing existing entries such as types, materials, enchantments, and categories via the **Django Admin panel**. The functionality is the same as when adding new items - you can change titles, update or add icons, modify enchantment data like `max_level` (yep, you can make *Fortune V* for those epic pickaxes), and adjust any existing `applicable_to` fields.  
+
+For setup instructions, see how to <a href="#create-superuser">create a superuser</a>.
 
 
 ***
