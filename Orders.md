@@ -92,7 +92,21 @@ erDiagram
 &nbsp;<br/>&nbsp;<br/>&nbsp;<br/>&nbsp;
 
 # Views
-Here I want to talk and show you all order-related views, methods and mixins.
+Here I’ll walk you through all order-related views, methods, and mixins.
+Currently, two apps use the order models: `app_order` and `app_account`.
+
+The main purpose of the Order app is to provide detailed information about orders, main filter by item type (think of it as an “Item Type detail page”).
+To make navigation easier, I’ve implemented a Search Panel, a JavaScript-powered autocomplete, and the Enriched Item Type Mixin, which work together to deliver a item browsing. 
+
+## Search Panel
+Handles the item type search logic and its frontend integration.
+
+Includes:
+- a text input with live filtering(`templates/market_sb.html`)
+- a suggestion dropdown showing matching item types(`static/js/market_search_bar.js`)
+- a dinamic clear (“×”) button to reset the input
+
+I inject `window.itemTypes` from the Django view context. The JavaScript part picks up these elements, filters item types (including material aliases), and builds a clickable list that links directly to order detail pages. The mixin on the backend side(`app_order\mixins\enriched_item_type.py`) takes care of enriching item types with their related materials and passing this data as a JSON dict to the template. It’s reusable, clean, and makes sure the search has all the info it needs without extra db hits.
 
 ***
 
