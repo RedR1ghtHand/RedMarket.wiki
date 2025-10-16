@@ -108,6 +108,8 @@ Includes:
 
 I inject `window.itemTypes` from the Django view context. The JavaScript part picks up these elements, filters item types (including material aliases), and builds a clickable list that links directly to order detail pages. The mixin on the backend side(`app_order\mixins\enriched_item_type.py`) takes care of enriching item types with their related materials and passing this data as a JSON dict to the template. It’s reusable, clean, and makes sure the search has all the info it needs without extra db hits.
 
+## Order Detail Page
+
 ***
 
 |:arrow_left: Previous Page: [Minecraft Items](https://github.com/RedR1ghtHand/RedMarket/wiki/Minecraft-Items) |⬆️ <a href="#page-top">Back to top</a> |:arrow_right: Next Page: [Social Features](https://github.com/RedR1ghtHand/RedMarket/wiki)          
