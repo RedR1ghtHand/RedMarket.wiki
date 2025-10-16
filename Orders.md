@@ -84,8 +84,8 @@ erDiagram
 > I am using `soft_delete` method instead of `Model.objects.filter(id=id).delete()`
 > ```Python
 > def soft_delete(self):
->       self.deleted_at = timezone.now()
->       self.save()
+>     self.deleted_at = timezone.now()
+>     self.save()
 > ```
 > This gives me preserve order history for future audit or rollback purposes. 
 
